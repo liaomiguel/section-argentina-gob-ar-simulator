@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulador de section | Argentina.gob.ar</title>
+  <meta name="description" content="Simulador local/Netlify para previsualizar sections HTML de Drupal con el look de argentina.gob.ar (Poncho)." />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/poncho.min.css" />
+  <link rel="stylesheet" href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css" />
+  <link rel="stylesheet" href="css/simulator.css" />
+  <link rel="icon" href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/argentinagobar/argentinagobar_theme/favicon.ico" />
+</head>
+<body>
+  <!-- ========== EDITOR DEL SIMULADOR ========== -->
+  <div class="sim-toolbar" role="region" aria-label="Editor del simulador">
+    <div class="sim-inner">
+      <h1>Simulador de section — argentina.gob.ar</h1>
+      <p class="sim-help">
+        Pegá el HTML del pane de Drupal, tocá <strong>Procesar</strong> y mirá cómo queda en el cuerpo de la página
+        (header + pie simulados). Atajo: <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.
+        Estilos Poncho referenciados a <strong>2026</strong>.
+      </p>
+
+      <div class="sim-actions">
+        <button type="button" id="btn-process" class="btn btn-success">Procesar</button>
+        <button type="button" id="btn-load-example" class="btn btn-primary">Cargar ejemplo</button>
+        <button type="button" id="btn-clear" class="btn btn-default">Limpiar</button>
+        <button type="button" id="btn-toggle-editor" class="btn btn-link" style="color:#ffce1c;">Ocultar editor</button>
+      </div>
+
+      <p id="sim-status" class="sim-status" role="status"></p>
+
+      <div id="editor-panel">
+        <label class="sr-only" for="section-editor">Código HTML de la section</label>
+        <textarea id="section-editor" spellcheck="false" placeholder="Pegá acá el HTML de la section…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CHROME: HEADER (estructura tipo argentina.gob.ar) ========== -->
+  <header>
+    <nav class="navbar navbar-top navbar-default border-bottom-amarillo">
+      <div class="container">
+        <div>
+          <div class="navbar-header">
+            <a class="navbar-brand" href="https://www.argentina.gob.ar/" target="_blank" rel="noopener noreferrer" id="navbar-brand" aria-label="Argentina.gob.ar">
+              <img
+                src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/argentinagobar/argentinagobar_theme/logo_argentina-azul.svg"
+                alt="Argentina.gob.ar"
+                height="50"
+                width="254"
+              />
+            </a>
+          </div>
+
+          <div class="nav navbar-nav navbar-right hidden-xs">
+            <div id="cd-login">
+              <a
+                href="https://mi.argentina.gob.ar/"
+                id="btn-mi-argentina"
+                class="btn hidden-xs p-l-1 btn-login bg-miarg-azul"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ingresar a Mi Argentina"
+              >
+                <i class="fa-3x fa icono-arg-mi-argentina-extended text-white p-t-0">
+                  <span class="sr-only">Mi Argentina</span>
+                </i>
+              </a>
+            </div>
+
+            <div class="pull-left">
+              <form class="main-form" role="search" onsubmit="return false;">
+                <div class="input-group">
+                  <label class="sr-only" for="edit-keys">Buscar en el sitio</label>
+                  <input
+                    placeholder="Buscá en el sitio"
+                    id="edit-keys"
+                    class="input-search form-control form-text"
+                    type="text"
+                    name="keys"
+                    disabled
+                    aria-label="Buscá en el sitio"
+                  />
+                  <span class="input-group-btn">
+                    <button
+                      class="bg-white btn-search-reset btn btn-primary form-submit"
+                      type="button"
+                      disabled
+                      aria-label="Buscar"
+                    >
+                      <i class="fa fa-search text-primary"></i>
+                      <span class="sr-only">Buscar en el sitio</span>
+                    </button>
+                  </span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <span id="main-content"></span>
+
+    <!-- Breadcrumb + hero CONCURSAR (como la página oficial) -->
+    <div class="panel-pane pane-imagen-destacada">
+      <div class="pane-content">
+        <div class="jumbotron m-t-0" style="padding:0;margin:0;background:transparent;">
+          <div class="jumbotron_bar">
+            <div class="container">
+              <ol class="breadcrumb">
+                <li><a href="https://www.argentina.gob.ar/" target="_blank" rel="noopener">Inicio</a></li>
+                <li><a href="https://www.argentina.gob.ar/desregulacion" target="_blank" rel="noopener">Ministerio de Desregulación y Transformación del Estado</a></li>
+                <li><a href="https://www.argentina.gob.ar/desregulacion/transformacion-del-estado-y-funcion-publica" target="_blank" rel="noopener">Transformación del Estado y Función Pública</a></li>
+                <li><a href="https://www.argentina.gob.ar/desregulacion/transformacion-del-estado-y-funcion-publica/desarrollo-y-modernizacion-del-empleo-publico" target="_blank" rel="noopener">Desarrollo y Modernización del Empleo Público</a></li>
+                <li class="active">CONCURSAR</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div id="encabezado">
+          <div class="bg-arg-azul container-fluid" style="padding-top:28px;padding-bottom:28px;">
+            <div class="container">
+              <div class="row">
+                <div class="col-md-9 col-xs-12">
+                  <h1>CONCURSAR</h1>
+                  <p>Promovemos la incorporación de servidores públicos idóneos a través de concursos públicos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUERPO: acá se inyecta la section -->
+    <div id="section-preview">
+      <div class="container">
+        <div class="alert alert-info">Acá se va a mostrar la section después de Procesar.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-12">
+          <h2 class="h3 section-title">Trámites</h2>
+          <ul class="menu nav">
+            <li><a href="https://www.argentina.gob.ar/turnos" target="_blank" rel="noopener">Turnos</a></li>
+            <li><a href="https://www.argentina.gob.ar/tad" target="_blank" rel="noopener">Trámites a distancia</a></li>
+            <li><a href="https://www.argentina.gob.ar/miargentina/mesadeayuda" target="_blank" rel="noopener">Atención a la ciudadanía</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-sm-12">
+          <h2 class="h3 section-title">Acerca de la República Argentina</h2>
+          <ul class="menu nav">
+            <li><a href="https://www.argentina.gob.ar/pais" target="_blank" rel="noopener">Nuestro país</a></li>
+            <li><a href="https://www.argentina.gob.ar/normativa" target="_blank" rel="noopener">Leyes argentinas</a></li>
+            <li><a href="https://www.argentina.gob.ar/organismos" target="_blank" rel="noopener">Organismos</a></li>
+            <li><a href="https://www.argentina.gob.ar/desregulacion/mapa-del-estado" target="_blank" rel="noopener">Mapa del Estado</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-sm-12">
+          <h2 class="h3 section-title">Acerca de Argentina.gob.ar</h2>
+          <ul class="menu nav">
+            <li><a href="https://www.argentina.gob.ar/acerca" target="_blank" rel="noopener">Acerca de este sitio</a></li>
+            <li><a href="https://www.argentina.gob.ar/terminos-y-condiciones" target="_blank" rel="noopener">Términos y condiciones</a></li>
+            <li><a href="https://www.argentina.gob.ar/sugerencias" target="_blank" rel="noopener">Sugerencias</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid border-top-amarillo">
+      <div class="row sub-footer">
+        <div class="container">
+          <p class="small m-y-1">
+            Simulador de previsualización — no es el sitio oficial.
+            Elaborado en <strong>2026</strong> con estilos Poncho vigentes ese año.
+            Referencia:
+            <a href="https://www.argentina.gob.ar/desregulacion/transformacion-del-estado-y-funcion-publica/desarrollo-y-modernizacion-del-empleo-26" target="_blank" rel="noopener">CONCURSAR</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fallback del ejemplo si fetch falla -->
+  <textarea id="default-section-template" class="sr-only" aria-hidden="true" readonly>
+<section>
+  <div class="container">
+    <h2>Convocatorias SINEP - Selección Abierta</h2>
+    <p>Consultá y filtrá las convocatorias por organismo, nivel o denominación del puesto.</p>
+    <div id="convocatorias">
+      <div class="form-group">
+        <label class="sr-only" for="filterinput">Filtrar convocatorias</label>
+        <input type="search" class="form-control search" id="filterinput" name="filterinput" placeholder="Filtrá por organismo o denominación..." autocomplete="off" />
+      </div>
+      <p id="convocatorias-status" class="alert alert-info" role="status">Cargando convocatorias…</p>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+          <thead>
+            <tr>
+              <th class="sort bg-primary" data-sort="organismo" scope="col" style="cursor:pointer;color:#fff;width:30%;">Organismo</th>
+              <th class="sort bg-primary" data-sort="nivel" scope="col" style="cursor:pointer;color:#fff;width:12%;text-align:center;">Nivel</th>
+              <th class="sort bg-primary" data-sort="fe" scope="col" style="cursor:pointer;color:#fff;width:16%;text-align:center;">Función Ejecutiva</th>
+              <th class="sort bg-primary" data-sort="denominacion" scope="col" style="cursor:pointer;color:#fff;">Denominación del puesto</th>
+            </tr>
+          </thead>
+          <tbody class="list" id="show-data"></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/argentinagobar/argentinagobar_theme/js/listjs/list.min.js"></script>
+    <script>
+      (function ($) {
+        $(function () {
+          var $status = $('#convocatorias-status');
+          var $body = $('#show-data');
+          var url = 'https://sheets.googleapis.com/v4/spreadsheets/19tL43dt3hZjszOFFWuw-gdKdKscxhJ0THsUw4HCGgC8/values/Sheet1!A2%3AP?dateTimeRenderOption=FORMATTED_STRING&majorDimension=ROWS&valueRenderOption=FORMATTED_VALUE&key=AIzaSyBR7ArO3cRNRSibA8L3spSwT-imu6hz05M';
+          $.getJSON(url).done(function (data) {
+            var html = '';
+            var total = 0;
+            $.each(data.values || [], function (_, item) {
+              if (!item[3] || item[3] === 'Convocatoria Interna') return;
+              html += '<tr><td class="organismo">' + (item[1] || '') + '</td><td class="nivel text-center">' + (item[5] || '') + '</td><td class="fe text-center">' + (item[7] || '') + '</td><td class="denominacion"><a href="https://www.argentina.gob.ar/sites/default/files/' + (item[15] || '') + '" target="_blank" rel="noopener noreferrer">' + (item[12] || '') + '</a></td></tr>';
+              total++;
+            });
+            $body.html(html);
+            new List('convocatorias', { valueNames: ['organismo', 'denominacion', 'nivel', 'fe'] });
+            $status.removeClass('alert-info').addClass('alert-success').text(total + ' convocatorias encontradas. Usá el buscador o hacé clic en los encabezados para ordenar.');
+          }).fail(function () {
+            $status.removeClass('alert-info').addClass('alert-danger').text('No se pudieron cargar las convocatorias. Intentá de nuevo más tarde.');
+          });
+        });
+      })(jQuery);
+    </script>
+  </div>
+</section>
+  </textarea>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/bootstrap/js/bootstrap.js"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>

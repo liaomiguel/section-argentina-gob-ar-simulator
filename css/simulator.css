@@ -1,0 +1,260 @@
+/* Solo UI del simulador (la web usa Poncho) */
+.sim-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  background: #141414;
+  color: #f2f2f2;
+  border-bottom: 3px solid #ffce1c;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.sim-toolbar .sim-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 12px 15px;
+}
+
+.sim-toolbar h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sim-toolbar .sim-help {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sim-actions .btn {
+  border-radius: 4px;
+}
+
+.sim-status {
+  min-height: 1.2em;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #68c3ef;
+}
+
+.sim-status.is-ok { color: #b9ce39; }
+.sim-status.is-error { color: #ff8a80; }
+.sim-status.is-info { color: #68c3ef; }
+
+#editor-panel {
+  transition: max-height 0.25s ease, opacity 0.2s ease, margin 0.2s ease;
+  max-height: 420px;
+  opacity: 1;
+}
+
+#editor-panel.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+#section-editor {
+  width: 100%;
+  min-height: 220px;
+  max-height: 360px;
+  resize: vertical;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #e8e8e8;
+  background: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+/* Preview vacío */
+#section-preview {
+  min-height: 180px;
+  padding-bottom: 40px;
+}
+
+/* Header / buscador — alineado a Poncho (argentina.gob.ar 2026) */
+.navbar.navbar-top {
+  min-height: 72px;
+  margin-bottom: 0;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+}
+
+.navbar.navbar-top .navbar-brand {
+  height: 72px;
+  padding: 10px 15px;
+}
+
+.navbar.navbar-top .navbar-brand img {
+  float: left;
+  max-width: 100%;
+  height: 50px;
+  width: auto;
+}
+
+.navbar.navbar-top .navbar-nav.navbar-right {
+  margin-right: 0;
+}
+
+.navbar.navbar-top .input-group {
+  width: 500px;
+  margin-top: 13px;
+  margin-left: 30px;
+}
+
+.navbar.navbar-top .input-search.form-control {
+  height: auto;
+  opacity: 0.9;
+  border: 1px solid #141414;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+  box-shadow: none;
+  background: #fff;
+}
+
+.navbar.navbar-top .input-search.form-control:focus {
+  opacity: 1;
+  border-color: #141414;
+  box-shadow: none;
+}
+
+.navbar.navbar-top .btn-search-reset {
+  padding: 10px 11px !important;
+  border: 1px solid #141414 !important;
+  line-height: 1.38 !important;
+  background: #fff !important;
+  border-radius: 0 4px 4px 0 !important;
+  margin: 0;
+}
+
+.navbar.navbar-top .btn-search-reset .fa-search,
+.navbar.navbar-top .btn-search-reset .text-primary {
+  color: #232d4f !important;
+}
+
+#btn-mi-argentina.bg-miarg-azul,
+.btn-login.bg-miarg-azul {
+  background-color: transparent !important;
+  border: 0;
+  padding: 8px 8px 0;
+  box-shadow: none;
+}
+
+#btn-mi-argentina .icono-arg-mi-argentina-extended {
+  font-size: 42px;
+  color: #232d4f !important;
+  line-height: 1;
+}
+
+.border-bottom-amarillo {
+  border-bottom: 3px solid #e7ba61 !important;
+}
+
+@media (max-width: 991px) {
+  .navbar.navbar-top .input-group {
+    width: 280px;
+    margin-left: 12px;
+  }
+}
+
+.jumbotron_bar {
+  background: #141414;
+}
+
+.jumbotron_bar .breadcrumb {
+  margin: 0;
+  padding: 10px 0;
+  background: transparent;
+}
+
+.jumbotron_bar .breadcrumb > li,
+.jumbotron_bar .breadcrumb > li > a,
+.jumbotron_bar .breadcrumb > .active {
+  color: #fff;
+  font-size: 13px;
+}
+
+.jumbotron_bar .breadcrumb > li + li:before {
+  color: #aaa;
+  content: "/\00a0";
+}
+
+#encabezado .bg-arg-azul,
+.bg-arg-azul {
+  background-color: #232d4f !important;
+  color: #fff;
+}
+
+#encabezado h1 {
+  color: #fff;
+  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#encabezado p {
+  color: #fff;
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+.main-footer {
+  background: #232d4f;
+  color: #fff;
+  padding-top: 30px;
+  margin-top: 40px;
+}
+
+.main-footer a,
+.main-footer .nav > li > a,
+.main-footer .menu > li > a {
+  color: #fff !important;
+}
+
+.main-footer a:hover,
+.main-footer .nav > li > a:hover,
+.main-footer .menu > li > a:hover {
+  color: #ffce1c !important;
+  text-decoration: underline;
+}
+
+.main-footer .section-title,
+.main-footer h2,
+.main-footer p,
+.main-footer li {
+  color: #fff !important;
+}
+
+.main-footer .section-title {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.main-footer .border-top-amarillo {
+  border-top: 3px solid #ffce1c;
+  margin-top: 20px;
+}
+
+.main-footer .sub-footer {
+  padding: 16px 0;
+  color: #ddd;
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .sim-toolbar h1 { font-size: 16px; }
+  #section-editor { min-height: 160px; }
+}
